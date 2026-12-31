@@ -330,18 +330,20 @@ const newYear = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
 function updateCountdown(){
 
- const now = new Date().getTime();
+ const now = Date.now();
  const difference = newYear - now;
 
  if(difference <= 0){
   document.getElementById('countdown').innerHTML =
   '<h2 style="font-family:Great Vibes;font-size:35px;color:#f4caff">🎉 BONNE ANNÉE 2027, MA SERINA ! ❤️</h2>';
+
+  clearInterval(countdownTimer);
   return;
  }
 
- const days = Math.floor(difference / (1000*60*60*24));
- const hours = Math.floor((difference / (1000*60*60)) % 24);
- const minutes = Math.floor((difference / (1000*60)) % 60);
+ const days = Math.floor(difference / 86400000);
+ const hours = Math.floor((difference / 3600000) % 24);
+ const minutes = Math.floor((difference / 60000) % 60);
  const seconds = Math.floor((difference / 1000) % 60);
 
  document.getElementById('days').textContent = String(days).padStart(2,'0');
@@ -351,7 +353,7 @@ function updateCountdown(){
 }
 
 updateCountdown();
-setInterval(updateCountdown,1000);
+const countdownTimer = setInterval(updateCountdown,1000);
 
 
 // SURPRISE FINALE
